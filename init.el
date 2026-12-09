@@ -38,7 +38,6 @@
  'org-babel-load-languages
  '((C . t)
    (sql . t)
-   (ruby . t)
    (haskell . t)))
 (setq org-image-actual-width nil)
 
