@@ -1,5 +1,5 @@
 ;; -*- lexical-binding: t; -*-
- ;;; init.el --- My emacs config -*- lexical-binding: t -*-
+;;; init.el --- My emacs config -*- lexical-binding: t -*-
 
 ;;; Commentary: debian packages to install -> libtool-bin fzf cmake
 ;; debian apt command to run before evaluating the config file
@@ -138,15 +138,28 @@
 (use-package elm-mode
   :ensure t)
 
+(use-package purescript-mode
+  :ensure t)
+
 (use-package markdown-mode
   :ensure t)
 
 ;; AESTHETICS  -----------------------
 
+;; use-package with package.el:
+(use-package dashboard
+  :ensure t
+  :config
+  (dashboard-setup-startup-hook)
+  (setq initial-buffer-choice 'dashboard-open))
+
 (use-package nyan-mode
   :ensure t
   :config
   (nyan-mode 1))  ;; Enable nyan-mode
+
+;; DERP ---------------------
+
 
 ;; CUSTOM ELISP PACKAGE DEPENDENCIES --------------
 
@@ -244,10 +257,11 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(autothemer beacon consult elm-mode exec-path-from-shell focus fzf
-		haskell-mode ivy-hoogle magit markdown-mode
-		multiple-cursors nyan-mode pdf-tools request vterm
-		web-mode)))
+   '(autothemer beacon consult dashboard elm-mode exec-path-from-shell
+		focus fzf haskell-mode ivy-hoogle magit markdown-mode
+		md4rd multiple-cursors nyan-mode pdf-tools
+		purescript-mode request selectric-mode 
+		vterm web-mode)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
