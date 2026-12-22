@@ -157,9 +157,6 @@
 (use-package php-mode
   :ensure t)
 
-(use-package purescript-mode
-  :ensure t)
-
 (use-package markdown-mode
   :ensure t)
 
@@ -280,7 +277,7 @@
 		  exec-path-from-shell focus fzf haskell-mode
 		  ivy-hoogle magit markdown-mode md4rd
 		  multiple-cursors nyan-mode pdf-tools php-mode
-		  purescript-mode request selectric-mode svelte-mode
+		  request selectric-mode svelte-mode
 		  typescript-mode vterm web-mode)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
