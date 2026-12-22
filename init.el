@@ -1,4 +1,4 @@
-;; -*- lexical-binding: t; -*-
+ ;; -*- lexical-binding: t; -*-
 ;;; init.el --- My emacs config -*- lexical-binding: t -*-
 
 ;;; Commentary: debian packages to install -> libtool-bin fzf cmake
@@ -290,8 +290,8 @@
 		  exec-path-from-shell focus fzf haskell-mode
 		  ivy-hoogle magit markdown-mode md4rd
 		  multiple-cursors nyan-mode pdf-tools php-mode
-		  request selectric-mode svelte-mode
-		  typescript-mode vterm web-mode)))
+		  request selectric-mode svelte-mode typescript-mode
+		  vterm web-mode)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
