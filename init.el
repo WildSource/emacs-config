@@ -22,6 +22,10 @@
         ("melpa" . "https://melpa.org/packages/")))
 (package-initialize)
 
+;; Common Lisp
+(load (expand-file-name "~/.quicklisp/slime-helper.el"))
+(setq inferior-lisp-program "sbcl")
+
 ;; EMACS SPECIFIC CONFIG
 
 ;; add custom written library directory
@@ -128,14 +132,26 @@
          (elm-mode . eglot-ensure))
   :config
   (setq eglot-confirm-server-edits nil))
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+               '(elm-mode . ("elm-language-server" "--stdio"))))
 
 (use-package web-mode
+  :ensure t)
+
+(use-package typescript-mode
+  :ensure t)
+
+(use-package angular-mode
   :ensure t)
 
 (use-package haskell-mode
   :ensure t)
 
 (use-package elm-mode
+  :ensure t)
+
+(use-package php-mode
   :ensure t)
 
 (use-package purescript-mode
@@ -257,11 +273,12 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(autothemer beacon consult dashboard elm-mode exec-path-from-shell
-		focus fzf haskell-mode ivy-hoogle magit markdown-mode
-		md4rd multiple-cursors nyan-mode pdf-tools
-		purescript-mode request selectric-mode 
-		vterm web-mode)))
+   '(angular-mode autothemer beacon consult dashboard elm-mode
+		  exec-path-from-shell focus fzf haskell-mode
+		  ivy-hoogle magit markdown-mode md4rd
+		  multiple-cursors nyan-mode pdf-tools php-mode
+		  purescript-mode request selectric-mode svelte-mode
+		  typescript-mode vterm web-mode)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
