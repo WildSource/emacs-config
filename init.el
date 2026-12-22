@@ -59,6 +59,9 @@
 (tool-bar-mode -1)
 (menu-bar-mode -1)
 
+;; Remove scrollbar
+(scroll-bar-mode -1)
+
 ;; Add line number
 (global-display-line-numbers-mode)
 
