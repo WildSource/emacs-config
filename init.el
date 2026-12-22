@@ -140,6 +140,12 @@
   :ensure t)
 (beacon-mode 1)
 
+;; M-x dionysos-fs-playlist
+(use-package dionysos
+  :ensure t)
+(setq dionysos-backend 'vlc
+      dionysos-notify-p t)
+
 ;; MAJOR MODES ---------------------------
 
 (use-package eglot
@@ -286,7 +292,7 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(angular-mode autothemer beacon consult dashboard elm-mode
+   '(angular-mode autothemer beacon consult dashboard dionysos elm-mode
 		  exec-path-from-shell focus fzf haskell-mode
 		  ivy-hoogle magit markdown-mode md4rd
 		  multiple-cursors nyan-mode pdf-tools php-mode
