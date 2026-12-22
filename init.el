@@ -23,6 +23,19 @@
 (package-initialize)
 
 ;; Common Lisp
+;; 1. Install SBCL (use package manager)
+;; 2. Install QuickLisp
+;; $ curl -o /tmp/ql.lisp http://beta.quicklisp.org/quicklisp.lisp
+;; $ sbcl --no-sysinit --no-userinit --load /tmp/ql.lisp \
+;;        --eval '(quicklisp-quickstart:install :path "~/.quicklisp")' \
+;;       --eval '(ql:add-to-init-file)' \
+;;       --quit
+;; 3. Install Slime
+;;  a. Run this below:
+;;   $ sbcl --eval '(ql:quickload :quicklisp-slime-helper)' --quit
+;;  b. Add this to init.el
+;;   (load (expand-file-name "~/.quicklisp/slime-helper.el"))
+;;   (setq inferior-lisp-program "sbcl")
 (load (expand-file-name "~/.quicklisp/slime-helper.el"))
 (setq inferior-lisp-program "sbcl")
 
