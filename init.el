@@ -1,4 +1,4 @@
-;; -*- lexical-binding: t; -*-
+ ;; -*- lexical-binding: t; -*-
 ;;; init.el --- My emacs config -*- lexical-binding: t -*-
 
 ;;; Commentary: debian packages to install -> libtool-bin fzf cmake
@@ -23,6 +23,19 @@
 (package-initialize)
 
 ;; Common Lisp
+;; 1. Install SBCL (use package manager)
+;; 2. Install QuickLisp
+;; $ curl -o /tmp/ql.lisp http://beta.quicklisp.org/quicklisp.lisp
+;; $ sbcl --no-sysinit --no-userinit --load /tmp/ql.lisp \
+;;        --eval '(quicklisp-quickstart:install :path "~/.quicklisp")' \
+;;       --eval '(ql:add-to-init-file)' \
+;;       --quit
+;; 3. Install Slime
+;;  a. Run this below:
+;;   $ sbcl --eval '(ql:quickload :quicklisp-slime-helper)' --quit
+;;  b. Add this to init.el
+;;   (load (expand-file-name "~/.quicklisp/slime-helper.el"))
+;;   (setq inferior-lisp-program "sbcl")
 (load (expand-file-name "~/.quicklisp/slime-helper.el"))
 (setq inferior-lisp-program "sbcl")
 
@@ -127,6 +140,12 @@
   :ensure t)
 (beacon-mode 1)
 
+;; M-x dionysos-fs-playlist
+(use-package dionysos
+  :ensure t)
+(setq dionysos-backend 'vlc
+      dionysos-notify-p t)
+
 ;; MAJOR MODES ---------------------------
 
 (use-package eglot
@@ -155,9 +174,6 @@
   :ensure t)
 
 (use-package php-mode
-  :ensure t)
-
-(use-package purescript-mode
   :ensure t)
 
 (use-package markdown-mode
@@ -276,7 +292,7 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(angular-mode autothemer beacon consult dashboard elm-mode
+   '(angular-mode autothemer beacon consult dashboard dionysos elm-mode
 		  exec-path-from-shell focus fzf haskell-mode
 		  ivy-hoogle magit markdown-mode md4rd
 		  multiple-cursors nyan-mode pdf-tools
