@@ -279,8 +279,8 @@
    '(angular-mode autothemer beacon consult dashboard elm-mode
 		  exec-path-from-shell focus fzf haskell-mode
 		  ivy-hoogle magit markdown-mode md4rd
-		  multiple-cursors nyan-mode pdf-tools php-mode
-		  purescript-mode request selectric-mode svelte-mode
+		  multiple-cursors nyan-mode pdf-tools
+		  request selectric-mode
 		  typescript-mode vterm web-mode)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
